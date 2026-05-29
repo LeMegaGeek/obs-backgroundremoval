@@ -41,7 +41,7 @@ macos() {
 
     if ! [[ -d "$VCPKG_ROOT" ]]; then
       printf 'VCPKG_ROOT missing. Cloning vcpkg on %s...\n' "$VCPKG_ROOT" >&2
-      git clone --filter blob:none --branch "$vcpkg_git_tag" https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+      git clone --filter blob:none --branch "$vcpkg_default_git_tag" https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
     fi
 
     if ! [[ -e "$VCPKG_ROOT/vcpkg" ]]; then

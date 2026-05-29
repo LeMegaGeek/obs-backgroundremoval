@@ -27,7 +27,7 @@ if not defined VCPKG_ROOT (
 )
 
 if /i "%VCPKG_ROOT%" == "%PLUGIN_BUILD_DIR%\vcpkg" if not exist "%VCPKG_ROOT%" (
-    git clone --filter blob:none --branch "%vcpkg_git_tag%" https://github.com/microsoft/vcpkg.git "%VCPKG_ROOT%" || (echo ERROR: vcpkg git clone failed. & endlocal & exit /b 1)
+    git clone --filter blob:none --branch "%vcpkg_default_git_tag%" https://github.com/microsoft/vcpkg.git "%VCPKG_ROOT%" || (echo ERROR: vcpkg git clone failed. & endlocal & exit /b 1)
 )
 
 if /i "%VCPKG_ROOT%" == "%PLUGIN_BUILD_DIR%\vcpkg" (
