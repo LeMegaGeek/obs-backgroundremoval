@@ -289,11 +289,11 @@ configure_file(
   @ONLY
 )
 
-
 file(
   CONFIGURE
   OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/codesign_after_install.cmake"
-  CONTENT [[
+  CONTENT
+    [[
 set(INSTALL_DIR "$ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}")
 set(PLUGIN_DIR "${INSTALL_DIR}/Library/Application Support/obs-studio/plugins")
 
@@ -317,11 +317,9 @@ if(EXISTS "${BUNDLE_PATH}")
     COMMAND_ERROR_IS_FATAL ANY
   )
 endif()
-]])
-  install(
-    CODE
-      ""
-  )
+]]
+)
+install(CODE "")
 
 if(APPLE)
   set_target_properties(${CMAKE_PROJECT_NAME} PROPERTIES BUNDLE TRUE BUNDLE_EXTENSION "plugin")
